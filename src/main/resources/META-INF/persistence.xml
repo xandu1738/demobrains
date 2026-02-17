@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence version="3.1"
+             xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_1.xsd">
+    <persistence-unit name="brainPU" transaction-type="RESOURCE_LOCAL">
+        <!-- Hibernate as provider (optional – auto-detected in most cases) -->
+        <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+
+        <exclude-unlisted-classes>false</exclude-unlisted-classes>
+
+        <properties>
+
+            <!-- === Connection (choose one style) === -->
+
+            <!-- Style A: JDBC properties (most common for RESOURCE_LOCAL) -->
+            <property name="jakarta.persistence.jdbc.driver" value="org.postgresql.Driver"/>
+            <property name="jakarta.persistence.jdbc.url" value="jdbc:postgresql://localhost:5431/demobrains"/>
+            <property name="jakarta.persistence.jdbc.user" value="postgres"/>
+            <property name="jakarta.persistence.jdbc.password" value="@Test1234"/>
+
+            <!-- Style B: use DataSource (better in real Jakarta EE server – JNDI) -->
+            <!-- <jta-data-source>java:jboss/datasources/MyDS</jta-data-source> -->
+            <!-- or <non-jta-data-source>java:comp/env/jdbc/myDS</non-jta-data-source> -->
+
+            <!-- Hibernate settings -->
+            <property name="hibernate.dialect" value="org.hibernate.dialect.PostgreSQLDialect"/>
+            <!-- MySQL: org.hibernate.dialect.MySQLDialect -->
+
+            <!-- Very useful during development -->
+            <property name="hibernate.archive.autodetection" value="class, hbm"/>
+            <property name="hibernate.hbm2ddl.auto" value="update"/>           <!-- or create, create-drop, validate -->
+            <property name="hibernate.show_sql" value="true"/>
+            <property name="hibernate.format_sql" value="true"/>
+            <property name="hibernate.use_sql_comments" value="true"/>
+
+            <!-- Optional: better logging with JBoss/Log4j2/SLF4J -->
+            <property name="hibernate.connection.provider_disables_autocommit" value="true"/>
+        </properties>
+    </persistence-unit>
+
+</persistence>
